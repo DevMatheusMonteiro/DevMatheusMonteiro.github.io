@@ -87,8 +87,7 @@
     s_ai_dd: "Anthropic API, Claude Code, LLM agents",
     s_acad: "At university",
     h_contact: "Contact",
-    contact_lede: "Open to talking about development roles.",
-    footer: "Built with plain HTML, CSS and JavaScript."
+    contact_lede: "Open to talking about development roles."
   };
 
   var META = {
