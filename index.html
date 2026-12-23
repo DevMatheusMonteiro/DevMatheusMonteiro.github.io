@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Matheus Monteiro · Desenvolvedor Full Stack</title>
+  <meta name="description" content="Currículo de Matheus Monteiro, desenvolvedor Full Stack em Python, Flask e React no Rio de Janeiro.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#conteudo" data-i18n="skip">Pular para o conteúdo</a>
+
+  <header class="topbar">
+    <span class="topbar-name">Matheus Monteiro</span>
+    <div class="topbar-actions">
+    <button type="button" class="print-btn" id="print-btn" data-i18n="print">Imprimir currículo</button>
+    <div class="lang" role="group" aria-label="Idioma / Language">
+      <button type="button" data-lang="pt" aria-pressed="true">PT</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-text">
+        <!-- Para usar sua foto: coloque um arquivo foto.jpg na mesma pasta deste index.html -->
+        <figure class="avatar">
+          <img src="foto.jpg" alt="Foto de Matheus Monteiro" width="96" height="96" onerror="this.parentElement.classList.add('no-photo'); this.remove();">
+          <span class="avatar-initials" aria-hidden="true">MM</span>
+        </figure>
+        <h1 class="hero-name">Matheus<br>Monteiro</h1>
+        <p class="hero-role" data-i18n="role">Desenvolvedor Full Stack em Python, Flask e React</p>
+        <p class="hero-lede" data-i18n="lede">Construo sistemas internos que rodam em produção numa promotora financeira, do banco de dados até a tela da TV do time comercial.</p>
+        <p class="hero-place" data-i18n="place">Rio de Janeiro, Brasil</p>
+      </div>
+
+      <div class="board-wrap">
+        <div class="board">
+          <div class="board-row" id="flaps" aria-hidden="true"></div>
+          <p class="board-label" id="board-label"></p>
+          <p class="sr-only" id="board-sr"></p>
+        </div>
+        <div class="board-controls">
+          <span class="board-count" id="board-count" aria-hidden="true"></span>
+          <button type="button" class="board-pause" id="board-pause" data-i18n="pause">Pausar painel</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOBRE -->
+    <section class="block about" aria-labelledby="h-about">
+      <h2 id="h-about" data-i18n="h_about">Sobre</h2>
+      <div class="block-body">
+        <p data-i18n="about_1">Comecei no suporte de TI e cheguei ao desenvolvimento em 2024, como estagiário na Vettore Promotora. Em oito meses fui efetivado como desenvolvedor.</p>
+        <p data-i18n="about_2">Hoje trabalho de ponta a ponta: modelo o banco no PostgreSQL, escrevo as APIs em Flask, monto as telas em React e cuido do deploy com Docker. Gosto de problema que aparece nos dados de produção e de código que vem com teste.</p>
+        <p data-i18n="about_3">Estou estudando desenvolvimento e arquitetura de software com IA: RAG, MCP, fine-tuning, agentes de IA, engenharia de prompt e de contexto e avaliação de LLMs.</p>
+      </div>
+    </section>
+
+    <!-- PROJETOS -->
+    <section class="block work" aria-labelledby="h-work">
+      <h2 id="h-work" data-i18n="h_work">O que construí na Vettore</h2>
+      <p class="block-note" data-i18n="work_note">O código é privado. Aqui está o que cada sistema faz e como foi feito.</p>
+
+      <article class="case">
+        <div class="case-metric">
+          <span class="metric-value">61→97%</span>
+          <span class="metric-label" data-i18n="c1_metric">taxa de sucesso das validações</span>
+        </div>
+        <div class="case-body">
+          <h3 data-i18n="c1_title">Automação e validação de CNPJ em portal bancário</h3>
+          <p class="case-stack">Python, Flask, Selenium, PostgreSQL, Redis, React, TypeScript, Docker</p>
+          <ul>
+            <li data-i18n="c1_a">Plataforma de RPA e web scraping no portal de um banco parceiro: faz login sozinha, roda as consultas, valida CNPJs e extrai a situação das contas PJ. Outros sistemas internos usam a plataforma por API.</li>
+            <li data-i18n="c1_b">Pool de sessões com Selenium e Chrome headless funcionando 24 horas por dia, com login automático com 2FA, aquecimento das sessões e um watchdog que recupera as que travam.</li>
+            <li data-i18n="c1_c">Circuit breaker, retry com backoff e fila com prioridade para lidar com a instabilidade do portal. Com dados de produção, descobri que a maioria das falhas eram timeouts causados por um lock global na aquisição de sessões. Reescrevi esse fluxo e a taxa de sucesso foi de 61% para 97%.</li>
+            <li data-i18n="c1_d">API REST e WebSocket com autenticação por token, escopos de permissão e reenvio de eventos perdidos. Dados sensíveis criptografados (Fernet/AES), auditoria completa e controle de acesso por papéis.</li>
+            <li data-i18n="c1_e">Painel em React com gráficos e logs em tempo real, ETL de relatórios em CSV e Excel, e CI/CD com GitHub Actions e deploy automático com Docker.</li>
+          </ul>
+          <p class="case-facts" data-i18n="c1_facts">Cerca de 440 commits e 210 arquivos de teste, de maio de 2025 a dezembro de 2026.</p>
+        </div>
+      </article>
+
+      <article class="case">
+        <div class="case-metric">
+          <span class="metric-value">50</span>
+          <span class="metric-label" data-i18n="c2_metric">migrations com histórico completo dos dados</span>
+        </div>
+        <div class="case-body">
+          <h3 data-i18n="c2_title">Sistema de pontuação automatizado</h3>
+          <p class="case-stack">Python, Flask, Celery, Pandas, PostgreSQL, Redis, MinIO, React, TypeScript, Playwright</p>
+          <ul>
+            <li data-i18n="c2_a">Processa as planilhas mensais de pontuação das equipes de vendas e pós-venda e mostra os resultados em slides nas TVs da empresa, num painel administrativo e numa visão por supervisor. A atualização das telas levava semanas e agora leva minutos.</li>
+            <li data-i18n="c2_b">ETL assíncrono com Celery e progresso em tempo real por WebSocket, com templates de importação reaproveitáveis para planilhas Excel de formatos diferentes.</li>
+            <li data-i18n="c2_c">Histórico de vínculos, cargos e snapshots das pontuações em JSONB, versionado com Alembic. Slides para TV configuráveis, com exportação em PDF e vídeo pelo Playwright.</li>
+            <li data-i18n="c2_d">JWT em cookies httpOnly com refresh token e três níveis de acesso, imagens no MinIO convertidas para WebP e CI/CD com deploy automático.</li>
+          </ul>
+          <p class="case-facts" data-i18n="c2_facts">149 commits, todos meus, e 101 arquivos de teste, de maio a dezembro de 2026.</p>
+        </div>
+      </article>
+
+      <article class="case">
+        <div class="case-metric">
+          <span class="metric-value">15 min</span>
+          <span class="metric-label" data-i18n="c3_metric">no lugar de semanas de trabalho</span>
+        </div>
+        <div class="case-body">
+          <h3 data-i18n="c3_title">Automação de comissões e pontuação</h3>
+          <p class="case-stack">Python, Pandas, Flask, React</p>
+          <ul>
+            <li data-i18n="c3_a">Ainda como estagiário, automatizei o cálculo mensal de comissão, pontuação, metas e estornos de vendas com três APIs Flask e uma interface em React.</li>
+            <li data-i18n="c3_b">O processo era semimanual e sem padrão. A solução se adapta às mudanças frequentes de regra e está em produção desde março de 2025.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="case">
+        <div class="case-metric">
+          <span class="metric-value">80%</span>
+          <span class="metric-label" data-i18n="c5_metric">de cobertura mínima de testes no CI</span>
+        </div>
+        <div class="case-body">
+          <h3><span data-i18n="c5_title">Cadastro de colaboradores PF e PJ</span> <span class="tag" data-i18n="c5_tag">em desenvolvimento</span></h3>
+          <p class="case-stack">Python, Flask, Celery, PostgreSQL, Redis, React, TypeScript, Docker</p>
+          <ul>
+            <li data-i18n="c5_a">Sistema que está sendo desenvolvido para a gestão de colaboradores pessoa física e jurídica: documentos, endereços, dados bancários, hierarquia da empresa e histórico de cargos, unidades e setores.</li>
+            <li data-i18n="c5_b">Inclui dados bancários (PIX e TED) criptografados com pgcrypto e atende à LGPD em portabilidade e anonimização.</li>
+            <li data-i18n="c5_c">Inclui importação em lote por CSV e Excel, exportação em Excel e ficha individual em PDF, API de integração com API keys, escopos, auditoria e rate limiting, e e-mails em segundo plano com Celery e cache no Redis.</li>
+            <li data-i18n="c5_d">O CI exige cobertura mínima de 80%, testes de mutação com score mínimo de 70% e análise de segurança com Bandit e pip-audit.</li>
+          </ul>
+          <p class="case-facts" data-i18n="c5_facts">32 commits desde junho de 2026 e 52 arquivos de teste.</p>
+        </div>
+      </article>
+
+      <article class="case">
+        <div class="case-metric">
+          <span class="metric-value" data-i18n="c4_value">Centenas</span>
+          <span class="metric-label" data-i18n="c4_metric">de leads por dia</span>
+        </div>
+        <div class="case-body">
+          <h3 data-i18n="c4_title">Atendimento via WhatsApp</h3>
+          <p class="case-stack" data-i18n="c4_stack">API oficial do WhatsApp Business, IA de qualificação</p>
+          <ul>
+            <li data-i18n="c4_a">Estruturei o fluxo que liga a IA de qualificação aos sistemas internos e entrega os leads de tráfego pago ao consultor certo, já com o contexto da conversa.</li>
+            <li data-i18n="c4_b">Em andamento: uma IA que conduz o atendimento completo até a venda, com os consultores no pós-venda.</li>
+          </ul>
+        </div>
+      </article>
+    </section>
+
+    <!-- TRAJETÓRIA -->
+    <section class="block path" aria-labelledby="h-path">
+      <h2 id="h-path" data-i18n="h_path">Trajetória</h2>
+      <ol class="timeline">
+        <li>
+          <span class="tl-year">2017</span>
+          <div>
+            <h3 data-i18n="t1_title">Jovem Aprendiz de TI, Supermercado Zona Sul</h3>
+            <p data-i18n="t1_text">Manutenção e configuração dos computadores do centro de distribuição e apoio à renovação do parque de máquinas.</p>
+          </div>
+        </li>
+        <li>
+          <span class="tl-year">2021</span>
+          <div>
+            <h3 data-i18n="t2_title">Técnico de Informática, Clínica Cavallieri</h3>
+            <p data-i18n="t2_text">Suporte a cerca de 30 colaboradores e manutenção de hardware, software e rede da clínica.</p>
+          </div>
+        </li>
+        <li>
+          <span class="tl-year">2023</span>
+          <div>
+            <h3 data-i18n="t3_title">Início da graduação em ADS, Instituto Infnet</h3>
+            <p data-i18n="t3_text">Análise e Desenvolvimento de Sistemas, com conclusão prevista para dezembro de 2026.</p>
+          </div>
+        </li>
+        <li>
+          <span class="tl-year">2024</span>
+          <div>
+            <h3 data-i18n="t4_title">Estagiário de TI, Vettore Promotora</h3>
+            <p data-i18n="t4_text">Primeiro sistema em produção: a automação de comissões e pontuação.</p>
+          </div>
+        </li>
+        <li class="tl-now">
+          <span class="tl-year">2025</span>
+          <div>
+            <h3 data-i18n="t5_title">Desenvolvedor Full Stack Júnior, Vettore Promotora</h3>
+            <p data-i18n="t5_text">Efetivado em junho de 2025. Desde então, APIs, dashboards, integrações com IA e infraestrutura.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- STACK -->
+    <section class="block stack" aria-labelledby="h-stack">
+      <h2 id="h-stack" data-i18n="h_stack">Ferramentas</h2>
+      <dl class="stack-list">
+        <div><dt data-i18n="s_lang">Linguagens</dt><dd>Python, TypeScript, JavaScript, SQL</dd></div>
+        <div><dt>Backend</dt><dd>Flask, SQLAlchemy, Alembic, Marshmallow, Celery, Flask-SocketIO, Flask-JWT-Extended, Flask-Limiter, REST, WebSocket, Gunicorn</dd></div>
+        <div><dt>Frontend</dt><dd>React, Vite, Tailwind CSS, shadcn/ui, Zustand, Redux Toolkit, TanStack Query, TanStack Table, React Router, React Hook Form, Zod, Recharts</dd></div>
+        <div><dt data-i18n="s_data">Dados</dt><dd data-i18n="s_data_dd">PostgreSQL (JSONB, pgcrypto), Redis (cache, Pub/Sub e Streams), MinIO, Pandas, openpyxl, ETL de planilhas</dd></div>
+        <div><dt data-i18n="s_auto">Automação</dt><dd>Selenium, Playwright, BeautifulSoup, web scraping, RPA, WeasyPrint</dd></div>
+        <div><dt>DevOps</dt><dd data-i18n="s_devops_dd">Docker, Docker Compose, GitHub Actions (CI/CD), Nginx, Caddy, deploy em VPS, Windows Server, Linux, Git</dd></div>
+        <div><dt data-i18n="s_quality">Qualidade e segurança</dt><dd data-i18n="s_quality_dd">Pytest, Vitest, MSW, testes de mutação (mutmut, Stryker), Bandit, pip-audit, JWT, criptografia, LGPD</dd></div>
+        <div><dt data-i18n="s_ai">IA</dt><dd data-i18n="s_ai_dd">API da Anthropic, Claude Code, agentes com LLM</dd></div>
+        <div><dt data-i18n="s_acad">Na faculdade</dt><dd>Java, Spring Boot, C#, .NET, Node.js</dd></div>
+      </dl>
+    </section>
+
+    <!-- CONTATO -->
+    <section class="block contact" aria-labelledby="h-contact">
+      <h2 id="h-contact" data-i18n="h_contact">Contato</h2>
+      <div class="block-body">
+        <p class="contact-lede" data-i18n="contact_lede">Aberto a conversar sobre vagas de desenvolvimento.</p>
+        <ul class="contact-list">
+          <li><a href="mailto:carlosmathmonteiro@gmail.com">carlosmathmonteiro@gmail.com</a></li>
+          <li><a href="https://www.linkedin.com/in/matheus-monteiro-2b1056183/" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://github.com/DevMatheusMonteiro" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+
+  <!-- VERSÃO PARA IMPRESSÃO (currículo compatível com ATS). Só aparece ao imprimir. -->
+  <article class="print-cv">
+    <h1>Carlos Matheus Monteiro</h1>
+    <p class="pcv-role" data-i18n="pr_role">Desenvolvedor Full Stack | Python, Flask, React, PostgreSQL</p>
+    <p class="pcv-contact"><span data-i18n="pr_city">Rio de Janeiro, RJ</span> | carlosmathmonteiro@gmail.com | linkedin.com/in/matheus-monteiro-2b1056183 | github.com/DevMatheusMonteiro | devmatheusmonteiro.github.io</p>
+
+    <h2 data-i18n="pr_h_summary">Resumo</h2>
+    <p data-i18n="pr_summary">Desenvolvedor Full Stack com experiência em sistemas internos em produção para uma promotora financeira: automação e web scraping (RPA), APIs REST e WebSocket, ETL de planilhas e dashboards em tempo real, sempre com testes automatizados e CI/CD. Trabalho de ponta a ponta, da modelagem do banco PostgreSQL ao deploy com Docker. Efetivado de estagiário para desenvolvedor em oito meses, depois de três anos em suporte e infraestrutura de TI.</p>
+
+    <h2 data-i18n="pr_h_skills">Competências técnicas</h2>
+    <ul class="pcv-skills">
+      <li><strong data-i18n="s_lang">Linguagens</strong>: Python, TypeScript, JavaScript, SQL</li>
+      <li><strong>Backend</strong>: Flask, SQLAlchemy, Alembic, Marshmallow, Celery, Flask-SocketIO, Flask-JWT-Extended, APIs REST, WebSocket, Gunicorn</li>
+      <li><strong>Frontend</strong>: React, Vite, Tailwind CSS, shadcn/ui, Zustand, Redux Toolkit, TanStack Query, React Hook Form, Zod</li>
+      <li><strong data-i18n="s_data">Dados</strong>: <span data-i18n="s_data_dd">PostgreSQL (JSONB, pgcrypto), Redis (cache, Pub/Sub e Streams), MinIO, Pandas, openpyxl, ETL de planilhas</span></li>
+      <li><strong data-i18n="s_auto">Automação</strong>: Selenium, Playwright, BeautifulSoup, web scraping, RPA</li>
+      <li><strong>DevOps</strong>: <span data-i18n="s_devops_dd">Docker, Docker Compose, GitHub Actions (CI/CD), Nginx, Caddy, deploy em VPS, Windows Server, Linux, Git</span></li>
+      <li><strong data-i18n="s_quality">Qualidade e segurança</strong>: <span data-i18n="s_quality_dd">Pytest, Vitest, MSW, testes de mutação (mutmut, Stryker), Bandit, pip-audit, JWT, criptografia, LGPD</span></li>
+    </ul>
+
+    <h2 data-i18n="pr_h_exp">Experiência profissional</h2>
+
+    <div class="pcv-job">
+      <h3>Vettore Promotora | <span data-i18n="pr_job1">Desenvolvedor Full Stack Júnior</span></h3>
+      <p class="pcv-meta" data-i18n="pr_job1_meta">Rio de Janeiro, RJ | Out/2024 a atual | Estagiário de TI de Out/2024 a Mai/2025, efetivado em Jun/2025</p>
+
+      <h4 data-i18n="c1_title">Automação e validação de CNPJ em portal bancário</h4>
+      <ul>
+        <li data-i18n="c1_a">Plataforma de RPA e web scraping no portal de um banco parceiro: faz login sozinha, roda as consultas, valida CNPJs e extrai a situação das contas PJ. Outros sistemas internos usam a plataforma por API.</li>
+        <li data-i18n="c1_c">Circuit breaker, retry com backoff e fila com prioridade para lidar com a instabilidade do portal. Com dados de produção, descobri que a maioria das falhas eram timeouts causados por um lock global na aquisição de sessões. Reescrevi esse fluxo e a taxa de sucesso foi de 61% para 97%.</li>
+        <li data-i18n="c1_d">API REST e WebSocket com autenticação por token, escopos de permissão e reenvio de eventos perdidos. Dados sensíveis criptografados (Fernet/AES), auditoria completa e controle de acesso por papéis.</li>
+      </ul>
+
+      <h4 data-i18n="c2_title">Sistema de pontuação automatizado</h4>
+      <ul>
+        <li data-i18n="c2_a">Processa as planilhas mensais de pontuação das equipes de vendas e pós-venda e mostra os resultados em slides nas TVs da empresa, num painel administrativo e numa visão por supervisor. A atualização das telas levava semanas e agora leva minutos.</li>
+        <li data-i18n="c2_b">ETL assíncrono com Celery e progresso em tempo real por WebSocket, com templates de importação reaproveitáveis para planilhas Excel de formatos diferentes.</li>
+        <li data-i18n="c2_d">JWT em cookies httpOnly com refresh token e três níveis de acesso, imagens no MinIO convertidas para WebP e CI/CD com deploy automático.</li>
+      </ul>
+
+      <h4 data-i18n="c3_title">Automação de comissões e pontuação</h4>
+      <ul>
+        <li data-i18n="c3_a">Ainda como estagiário, automatizei o cálculo mensal de comissão, pontuação, metas e estornos de vendas com três APIs Flask e uma interface em React.</li>
+        <li data-i18n="c3_b">O processo era semimanual e sem padrão. A solução se adapta às mudanças frequentes de regra e está em produção desde março de 2025.</li>
+      </ul>
+
+      <h4><span data-i18n="c5_title">Cadastro de colaboradores PF e PJ</span> (<span data-i18n="c5_tag">em desenvolvimento</span>)</h4>
+      <ul>
+        <li data-i18n="c5_a">Sistema que está sendo desenvolvido para a gestão de colaboradores pessoa física e jurídica: documentos, endereços, dados bancários, hierarquia da empresa e histórico de cargos, unidades e setores.</li>
+        <li data-i18n="c5_b">Inclui dados bancários (PIX e TED) criptografados com pgcrypto e atende à LGPD em portabilidade e anonimização.</li>
+        <li data-i18n="c5_d">O CI exige cobertura mínima de 80%, testes de mutação com score mínimo de 70% e análise de segurança com Bandit e pip-audit.</li>
+      </ul>
+
+      <h4 data-i18n="c4_title">Atendimento via WhatsApp</h4>
+      <ul>
+        <li data-i18n="c4_a">Estruturei o fluxo que liga a IA de qualificação aos sistemas internos e entrega os leads de tráfego pago ao consultor certo, já com o contexto da conversa.</li>
+      </ul>
+    </div>
+
+    <div class="pcv-job">
+      <h3>Clínica Cavallieri | <span data-i18n="pr_job2">Técnico de Informática</span></h3>
+      <p class="pcv-meta" data-i18n="pr_job2_meta">Rio de Janeiro, RJ | Abr/2021 a Mai/2023</p>
+      <ul><li data-i18n="t2_text">Suporte a cerca de 30 colaboradores e manutenção de hardware, software e rede da clínica.</li></ul>
+    </div>
+
+    <div class="pcv-job">
+      <h3>Supermercado Zona Sul | <span data-i18n="pr_job3">Jovem Aprendiz de TI</span></h3>
+      <p class="pcv-meta" data-i18n="pr_job3_meta">Rio de Janeiro, RJ | Set/2017 a Ago/2018</p>
+      <ul><li data-i18n="t1_text">Manutenção e configuração dos computadores do centro de distribuição e apoio à renovação do parque de máquinas.</li></ul>
+    </div>
+
+    <h2 data-i18n="pr_h_edu">Formação</h2>
+    <p data-i18n="pr_edu">Análise e Desenvolvimento de Sistemas, Instituto Infnet | Out/2023 a Dez/2026 (previsão de conclusão)</p>
+
+    <h2 data-i18n="pr_h_lang">Idiomas</h2>
+    <p data-i18n="pr_langs">Português: nativo | Inglês: intermediário (leitura técnica fluente)</p>
+  </article>
+
+  <footer class="footer">
+    <p data-i18n="footer">Feito com HTML, CSS e JavaScript puro.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
